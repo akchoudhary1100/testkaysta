@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAYSTA | Official site | The best hotels, flights, car rentals &amp; accommodations</title>
+  <link rel="icon" type="image/png" href="/assets/kaysta-logo.png" />
+  <meta name="description" content="Explore the world with KAYSTA. Big savings on homes, hotels, flights, car rentals, taxis and attractions – build your perfect trip on any budget." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="luxury-theme.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       HEADER & GLOBAL NAVIGATION (#003b95 Booking.com signature bar)
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <button class="brand-logo" id="logoHomeBtn" aria-label="KAYSTA Home">
+          <img src="/assets/kaysta-logo.png" alt="KAYSTA logo" class="brand-logo-img" />
+          <span>KAYSTA<span class="brand-dot">.com</span></span>
+        </button>
+
+        <div class="header-actions" id="headerActions">
+          <button class="header-icon-btn" id="currencyBtn" title="Select your currency">
+            <span id="currencyLabel">INR</span>
+          </button>
+
+          <button class="header-icon-btn" id="languageBtn" title="Select your language">
+            <span class="flag-circle" id="languageFlag">🇬🇧</span>
+          </button>
+
+          <button class="header-icon-btn hide-mobile" id="helpBtn" title="Customer service help">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+
+          <button class="header-icon-btn hide-mobile" id="savedNavBtn" title="Saved properties">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="header-badge-count hidden" id="savedCountBadge">0</span>
+          </button>
+
+          <button class="header-icon-btn hide-mobile" id="bookingsNavBtn" title="My bookings">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="header-badge-count hidden" id="bookingsCountBadge">0</span>
+          </button>
+
+          <a href="/list-your-property" class="btn-header-ghost hide-mobile" id="listPropertyBtn" style="display:inline-flex;align-items:center;">List your property on KAYSTA.com</a>
+
+          <div id="authArea" style="display:flex;align-items:center;gap:6px;">
+            <button class="btn-header-solid" id="registerBtn">Register</button>
+            <button class="btn-header-solid" id="signInBtn">Sign in</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Service Tabs -->
+      <nav class="product-nav" aria-label="Travel services">
+        <button class="product-tab active" data-vertical="stays">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+          Stays
+        </button>
+        <button class="product-tab" data-vertical="flights">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          Flights
+        </button>
+        <button class="product-tab" data-vertical="packages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Flight + Hotel
+        </button>
+        <button class="product-tab" data-vertical="cars">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+          Car rental
+        </button>
+        <button class="product-tab" data-vertical="attractions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Attractions
+        </button>
+        <button class="product-tab" data-vertical="taxis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M5 11l2-5h10l2 5"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          Airport taxis
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       HERO SECTION
+       ====================================================================== -->
+  <section class="hero-section" id="heroSection">
+    <div class="hero-photo-layer" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-text-col">
+        <h1 class="hero-title" id="heroTitle">Find your <span class="hero-gold">next stay</span></h1>
+        <p class="hero-subtitle" id="heroSubtitle">Search low prices on hotels, homes and much more...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SIGNATURE YELLOW SEARCH BAR (overlapping hero bottom)
+       ====================================================================== -->
+  <div class="search-bar-anchor">
+    <div class="container">
+      <form class="search-bar" id="searchForm" autocomplete="off">
+        <!-- Destination -->
+        <div class="search-field" id="destField">
+          <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+          <input type="text" class="search-input" id="destInput" placeholder="Where are you going?" aria-label="Destination" />
+          <button type="button" class="search-clear-btn hidden" id="destClearBtn" aria-label="Clear destination">&times;</button>
+          <div class="search-popover dest-popover hidden" id="destPopover"></div>
+        </div>
+
+        <!-- Check-in / Check-out -->
+        <div class="search-field" id="dateField" tabindex="0">
+          <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="search-field-text" id="dateSummary">Check-in date — Check-out date</span>
+          <div class="search-popover calendar-popover hidden" id="calendarPopover"></div>
+        </div>
+
+        <!-- Guests & Rooms -->
+        <div class="search-field" id="guestsField" tabindex="0">
+          <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="search-field-text" id="guestsSummary">2 adults · 0 children · 1 room</span>
+          <div class="search-popover guests-popover hidden" id="guestsPopover"></div>
+        </div>
+
+        <button type="submit" class="search-submit-btn">Search</button>
+      </form>
+
+      <div class="search-extras" id="searchExtras">
+        <label class="checkbox-label">
+          <input type="checkbox" id="lookingForFlights" />
+          <span>I'm looking for flights</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="entireHomesCheck" />
+          <span>Entire homes &amp; apartments</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="workTravelCheck" />
+          <span>I'm travelling for work</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN VIEW CONTAINER (Homepage | Search Results | Service Verticals)
+       ====================================================================== -->
+  <main id="mainContent">
+    <!-- HOMEPAGE VIEW -->
+    <div id="homeView">
+      <div class="container">
+        <!-- Info notice strip -->
+        <div class="promo-strip">
+          <div class="promo-strip-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div>
+            <strong>Get the advice you need.</strong> Check the latest travel alerts and free cancellation options before you book with KAYSTA.
+          </div>
+        </div>
+
+        <!-- Offers Section -->
+        <section class="home-section">
+          <h2 class="section-heading accent-bar">Offers</h2>
+          <p class="section-subheading">Promotions, deals and special offers for you</p>
+          <div class="offers-grid">
+            <div class="offer-card image-bg" style="background-image:url('assets/offer-holiday-luxury.jpg')">
+              <div>
+                <div class="offer-kicker">Holiday deals</div>
+                <div class="offer-title">Go for a good time, not a long time</div>
+                <div class="offer-desc">Finish the year with a mini break. Save 15% or more when you book and stay by early 2027.</div>
+                <button class="btn-primary" data-search-deal="true">Book Now &rarr;</button>
+              </div>
+            </div>
+
+            <div class="offer-card">
+              <div>
+                <div class="offer-title">Take your longest holiday yet</div>
+                <div class="offer-desc">Browse properties offering long-term stays, many at reduced monthly rates with free cancellation.</div>
+                <button class="btn-light-gold" data-search-type="Apartment">Find a stay &rarr;</button>
+              </div>
+              <img class="offer-thumb" src="assets/offer-apartment-luxury.jpg" alt="Modern luxury apartment living room" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Explore Your Perfect Stay Section -->
+        <section class="home-section eps-section" id="explorePerfectStaySection">
+          <h2 class="section-heading accent-bar eps-heading">Explore Your Perfect Stay</h2>
+          <div class="eps-carousel-wrap">
+            <button type="button" class="eps-nav-btn prev" data-carousel-prev="epsTrack" aria-label="Previous stays">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="eps-track" id="epsTrack"></div>
+            <button type="button" class="eps-nav-btn next" data-carousel-next="epsTrack" aria-label="Next stays">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Browse by Property Type -->
+        <section class="home-section">
+          <h2 class="section-heading">Browse by property type</h2>
+          <div class="carousel-wrap" style="margin-top:14px;">
+            <button class="carousel-btn prev" data-carousel-prev="propTypeTrack" aria-label="Previous">&#8249;</button>
+            <div class="carousel-track cols-4" id="propTypeTrack"></div>
+            <button class="carousel-btn next" data-carousel-next="propTypeTrack" aria-label="Next">&#8250;</button>
+          </div>
+        </section>
+
+        <!-- Trending Destinations (Exact 2-top / 3-bottom asymmetric grid) -->
+        <section class="home-section">
+          <h2 class="section-heading">Trending destinations</h2>
+          <p class="section-subheading">Most popular choices for travellers worldwide</p>
+          <div class="trending-grid-top" id="trendingTop"></div>
+          <div class="trending-grid-bottom" id="trendingBottom"></div>
+        </section>
+
+        <!-- Explore India -->
+        <section class="home-section">
+          <h2 class="section-heading">Explore India</h2>
+          <p class="section-subheading">These popular destinations have a lot to offer</p>
+          <div class="carousel-wrap">
+            <button class="carousel-btn prev" data-carousel-prev="exploreTrack" aria-label="Previous">&#8249;</button>
+            <div class="carousel-track cols-6" id="exploreTrack"></div>
+            <button class="carousel-btn next" data-carousel-next="exploreTrack" aria-label="Next">&#8250;</button>
+          </div>
+        </section>
+
+        <!-- Quick and Easy Trip Planner -->
+        <section class="home-section">
+          <h2 class="section-heading">Quick and easy trip planner</h2>
+          <p class="section-subheading">Pick a vibe and explore the top destinations in India &amp; beyond</p>
+          <div class="planner-chips" id="plannerChips">
+            <button class="planner-chip active" data-vibe="beach">🏖️ Beach</button>
+            <button class="planner-chip" data-vibe="outdoors">⛰️ Outdoors</button>
+            <button class="planner-chip" data-vibe="city">🏙️ City</button>
+            <button class="planner-chip" data-vibe="romance">💛 Romance</button>
+            <button class="planner-chip" data-vibe="relax">🧘 Relax</button>
+          </div>
+          <div class="carousel-wrap">
+            <button class="carousel-btn prev" data-carousel-prev="plannerTrack" aria-label="Previous">&#8249;</button>
+            <div class="carousel-track cols-5" id="plannerTrack"></div>
+            <button class="carousel-btn next" data-carousel-next="plannerTrack" aria-label="Next">&#8250;</button>
+          </div>
+        </section>
+
+        <!-- Deals for the Weekend -->
+        <section class="home-section">
+          <h2 class="section-heading">Deals for the weekend</h2>
+          <p class="section-subheading">Save on stays for this coming weekend</p>
+          <div class="carousel-wrap">
+            <button class="carousel-btn prev" data-carousel-prev="weekendTrack" aria-label="Previous">&#8249;</button>
+            <div class="carousel-track cols-4" id="weekendTrack"></div>
+            <button class="carousel-btn next" data-carousel-next="weekendTrack" aria-label="Next">&#8250;</button>
+          </div>
+        </section>
+
+        <!-- Homes Guests Love -->
+        <section class="home-section">
+          <h2 class="section-heading">Homes guests love</h2>
+          <div class="carousel-wrap" style="margin-top:12px;">
+            <button class="carousel-btn prev" data-carousel-prev="homesTrack" aria-label="Previous">&#8249;</button>
+            <div class="carousel-track cols-4" id="homesTrack"></div>
+            <button class="carousel-btn next" data-carousel-next="homesTrack" aria-label="Next">&#8250;</button>
+          </div>
+        </section>
+
+        <!-- Genius Loyalty Sign-in Banner -->
+        <section class="home-section">
+          <h2 class="section-heading" style="margin-bottom:14px;">Travel more, spend less</h2>
+          <div class="genius-banner" id="geniusBanner">
+            <div class="genius-banner-left">
+              <div class="genius-emblem">
+                <span>Genius</span>
+                <span>KAYSTA</span>
+              </div>
+              <div>
+                <h3 id="geniusBannerTitle">Sign in, save money</h3>
+                <p id="geniusBannerDesc">Save 10% or more at participating properties – just look for the blue Genius label.</p>
+                <div class="genius-banner-actions" id="geniusBannerActions">
+                  <button class="btn-primary" id="bannerSignInBtn">Sign in</button>
+                  <button class="btn-outline-primary" id="bannerRegisterBtn">Register</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Why KAYSTA? -->
+        <section class="home-section">
+          <h2 class="section-heading" style="margin-bottom:14px;">Why KAYSTA?</h2>
+          <div class="trust-grid">
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h4>Book now, pay at the property</h4>
+              <p>FREE cancellation on most rooms so you can book with complete peace of mind.</p>
+            </div>
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+              </div>
+              <h4>300M+ reviews from fellow travellers</h4>
+              <p>Get trusted information from guests like you before choosing your stay.</p>
+            </div>
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h4>2+ million properties worldwide</h4>
+              <p>Hotels, guest houses, apartments, villas, cabins and unique stays everywhere.</p>
+            </div>
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h4>Trusted 24/7 customer service</h4>
+              <p>We’re always here to help, wherever your journey takes you.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Verified Partner Properties (from SQLite DB) -->
+        <section class="home-section" id="livePartnersSection" style="display:none;">
+          <h2 class="section-heading">Verified partner properties</h2>
+          <p class="section-subheading">Direct listings managed by KAYSTA.com partners with instant booking</p>
+          <div class="carousel-wrap">
+            <div class="carousel-track cols-4" id="livePartnersTrack"></div>
+          </div>
+        </section>
+
+        <!-- Holiday Homes Promotional Banner -->
+        <section class="home-section">
+          <div class="homes-promo-banner">
+            <div class="homes-promo-circle">
+              <h3>Want to feel at home on your next adventure?</h3>
+              <button class="btn-header-solid" style="color:var(--k-blue);" data-search-homes="true">Discover holiday homes</button>
+            </div>
+            <img class="homes-promo-visual" src="assets/villa.jpg" alt="Discover holiday homes" />
+          </div>
+        </section>
+
+        <!-- Destinations We Love Links Tabs -->
+        <section class="home-section">
+          <h2 class="section-heading" style="margin-bottom:10px;">Popular with travellers from India</h2>
+          <div class="link-tabs" id="destLinkTabs"></div>
+          <div class="dest-links-grid" id="destLinksGrid"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SEARCH RESULTS VIEW -->
+    <div id="resultsView" class="results-view hidden"></div>
+
+    <!-- VERTICAL SERVICE VIEW (Flights / Packages / Cars / Attractions / Taxis) -->
+    <div id="verticalView" class="vertical-showcase hidden"></div>
+  </main>
+
+  <!-- ======================================================================
+       NEWSLETTER & FOOTER (Exact Booking.com structure)
+       ====================================================================== -->
+  <section class="newsletter-strip">
+    <h3>Save time, save money!</h3>
+    <p>Sign up and we'll send the best deals to you</p>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" id="newsletterEmail" placeholder="Your email address" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <footer class="kmf-footer" aria-label="KAYSTA.com Footer">
+    <!-- Top glowing golden line -->
+    <div class="kmf-line-top" aria-hidden="true"></div>
+
+    <div class="kmf-stage">
+      <!-- Subtle golden sparkles & corner ambient glows -->
+      <div class="kmf-sparkles" aria-hidden="true"></div>
+
+      <!-- Curved golden flight trail & airplane (left branding accent) -->
+      <svg class="kmf-flight-svg" viewBox="0 0 420 260" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="kmfTrailGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#FFD700" stop-opacity="1" />
+            <stop offset="55%" stop-color="#FFC107" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.25" />
+          </linearGradient>
+          <filter id="kmfGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <!-- Wide ambient golden glow curve -->
+        <path d="M-20 176 Q 76 266, 212 198" fill="none" stroke="#FFC107" stroke-width="10" stroke-opacity="0.22" filter="url(#kmfGlow)" />
+        <!-- Sharp golden flight trail -->
+        <path d="M-20 176 Q 76 266, 212 198" fill="none" stroke="url(#kmfTrailGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#kmfGlow)" />
+        <!-- Secondary fine sparkle trail -->
+        <path d="M-20 190 Q 74 274, 198 206" fill="none" stroke="#FFD700" stroke-width="1" stroke-opacity="0.45" />
+        <!-- Sparkle dots along bottom-left corner -->
+        <circle cx="24" cy="222" r="1.6" fill="#FFD700" opacity="0.8" />
+        <circle cx="48" cy="240" r="1.2" fill="#FFE066" opacity="0.7" />
+        <circle cx="72" cy="232" r="1.8" fill="#FFC107" opacity="0.65" />
+        <circle cx="110" cy="244" r="1.1" fill="#FFD700" opacity="0.6" />
+        <circle cx="14" cy="244" r="1.4" fill="#FFC107" opacity="0.75" />
+      </svg>
+
+      <!-- Far-right 3D golden Earth globe artwork from master reference -->
+      <div class="kmf-globe-wrap" aria-hidden="true">
+        <img src="/assets/footer-globe.jpg" alt="" class="kmf-globe-img" />
+      </div>
+
+      <!-- Real crisp HTML5/CSS3 content grid -->
+      <div class="kmf-inner">
+        <!-- 1. Left Logo & Branding Section -->
+        <div class="kmf-brand">
+          <a href="/" class="kmf-logo-link">
+            <img src="/assets/kaysta-logo.png" alt="KAYSTA logo" class="kmf-logo-emblem" />
+            <span class="kmf-logo-wordmark">KAYSTA<span class="kmf-dot">.com</span></span>
+          </a>
+          <p class="kmf-brand-copy">&copy; KAYSTA.com. All rights reserved.</p>
+          <p class="kmf-brand-desc">A premium platform for hotels, stays<br />and travel services.</p>
+          <div class="kmf-plane" aria-hidden="true" style="height:52px;"></div>
+        </div>
+
+        <!-- 2. Partners Section -->
+        <div class="kmf-col">
+          <h4 class="kmf-heading">Partners</h4>
+          <ul class="kmf-links">
+            <li>
+              <a href="/hotel-admin/login" class="kmf-item">
+                <!-- Building icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M4 21h16v-2h-1V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v15H4v2zm4-15h2v2H8V6zm0 4h2v2H8v-2zm0 4h2v2H8v-2zm6-8h2v2h-2V6zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2z" />
+                </svg>
+                <span>Hotels Login</span>
+              </a>
+            </li>
+            <li>
+              <a href="/super-admin" class="kmf-item">
+                <!-- User icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4zm0 2c-4.5 0-8.2 2.3-8.2 5.2V21h16.4v-1.8c0-2.9-3.7-5.2-8.2-5.2z" />
+                </svg>
+                <span>Super Admin</span>
+              </a>
+            </li>
+            <li>
+              <a href="/list-your-property" class="kmf-item">
+                <!-- Home icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M12 3 2.5 11.5h2.7V20h5.1v-5.5h3.4V20h5.1v-8.5h2.7L12 3z" />
+                </svg>
+                <span>List Your Property</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 3. Terms & Conditions Section -->
+        <div class="kmf-col">
+          <h4 class="kmf-heading">Terms &amp; Conditions</h4>
+          <ul class="kmf-links">
+            <li>
+              <button type="button" class="kmf-item" data-footer-modal="terms">
+                <!-- Document icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 16H8v-1.8h7V18zm0-4H8v-1.8h7V14zm-1.5-5V3.5L18.5 9h-5z" />
+                </svg>
+                <span>Terms &amp; Conditions</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="kmf-item" data-footer-modal="privacy">
+                <!-- Shield-check icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M12 2 4 5.2v6.1c0 5.1 3.4 9.7 8 10.7 4.6-1 8-5.6 8-10.7V5.2L12 2zm-1.1 13.7-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6z" />
+                </svg>
+                <span>Privacy Policy</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 4. About KAYSTA Section -->
+        <div class="kmf-col">
+          <h4 class="kmf-heading">About KAYSTA</h4>
+          <ul class="kmf-links">
+            <li>
+              <button type="button" class="kmf-item" data-footer-modal="about">
+                <!-- Info icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1.1 15h-2.2v-6.2h2.2V17zm0-8.2h-2.2V6.6h2.2v2.2z" />
+                </svg>
+                <span>About KAYSTA</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="kmf-item" data-footer-modal="contact">
+                <!-- Envelope icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm8 7.2L4.8 7.4V7l7.2 4.7L19.2 7v.4L12 12.2z" />
+                </svg>
+                <span>Contact Us</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom golden horizontal border above copyright bar -->
+    <div class="kmf-line-bottom" aria-hidden="true"></div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="kmf-copyright">
+      <span>&copy; 2026 <strong>KAYSTAGROUPS</strong>. All Rights Reserved.</span>
+      <span class="kmf-sep" aria-hidden="true">|</span>
+      <span>Designed &amp; Developed by <strong>ANU WEB DEVELOPER.</strong></span>
+    </div>
+  </footer>
+
+  <!-- Dynamic Modal Root -->
+  <div id="modalRoot"></div>
+
+  <!-- Toast Root -->
+  <div id="toastRoot"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
